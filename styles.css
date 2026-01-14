@@ -1,0 +1,418 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #FF6B35;
+    --secondary-color: #F7931E;
+    --accent-color: #FFD23F;
+    --dark-color: #2C2C2C;
+    --light-color: #FFFFFF;
+    --bg-color: #FFF8F0;
+    --card-bg: #FFFFFF;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --shadow-hover: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #FF6B35 0%, #F7931E 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: var(--dark-color);
+}
+
+.container {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 600px;
+    width: 100%;
+    box-shadow: var(--shadow-hover);
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Logo Section */
+.logo-section {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.logo {
+    max-width: 350px;
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    border-radius: 10px;
+    object-fit: contain;
+}
+
+/* Header */
+header {
+    margin-bottom: 40px;
+}
+
+header h1 {
+    text-align: center;
+}
+
+h1 {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.subtitle-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    position: relative;
+}
+
+.subtitle-container.has-compact {
+    justify-content: space-between;
+}
+
+.subtitle {
+    color: var(--dark-color);
+    font-size: 1.1rem;
+    opacity: 0.8;
+    margin: 0;
+    text-align: center;
+}
+
+/* Ícone de Pizza (lado esquerdo no modo grupo) */
+.pizza-icon-circle {
+    display: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow);
+    flex-shrink: 0;
+    font-size: 1.8rem;
+}
+
+/* Contador Compacto (ao lado do subtitle no modo grupo) */
+.counter-compact {
+    display: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow);
+    flex-shrink: 0;
+}
+
+.counter-compact-number {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--light-color);
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Counter Section */
+.counter-section {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border-radius: 15px;
+    padding: 40px 20px;
+    margin-bottom: 30px;
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+}
+
+
+.counter-display {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.counter-number {
+    font-size: 5rem;
+    font-weight: bold;
+    color: var(--light-color);
+    display: block;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s;
+}
+
+.counter-label {
+    font-size: 1.5rem;
+    color: var(--light-color);
+    opacity: 0.9;
+    display: block;
+    margin-top: 10px;
+}
+
+.counter-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* Buttons */
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-increase {
+    background: var(--accent-color);
+    color: var(--dark-color);
+    min-width: 60px;
+    font-size: 1.5rem;
+}
+
+.btn-decrease {
+    background: var(--light-color);
+    color: var(--primary-color);
+    min-width: 60px;
+    font-size: 1.5rem;
+}
+
+.btn-reset {
+    background: var(--dark-color);
+    color: var(--light-color);
+}
+
+.btn-toggle {
+    background: var(--primary-color);
+    color: var(--light-color);
+    padding: 8px 16px;
+    font-size: 0.9rem;
+}
+
+.btn-add {
+    background: var(--secondary-color);
+    color: var(--light-color);
+    padding: 10px 20px;
+}
+
+/* Group Section */
+.group-section {
+    background: var(--bg-color);
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 30px;
+    border: 2px solid #f0f0f0;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.section-header h2 {
+    color: var(--dark-color);
+    font-size: 1.5rem;
+}
+
+.group-controls {
+    animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        max-height: 0;
+    }
+    to {
+        opacity: 1;
+        max-height: 500px;
+    }
+}
+
+.add-participant {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.input-field {
+    flex: 1;
+    min-width: 200px;
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.input-field:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.participants-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.participant-item {
+    background: var(--card-bg);
+    padding: 15px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--shadow);
+    animation: fadeIn 0.3s ease-in;
+}
+
+.participant-name {
+    font-weight: 500;
+    font-size: 1.1rem;
+}
+
+.participant-counter {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.participant-count {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    min-width: 40px;
+    text-align: center;
+}
+
+.btn-small {
+    padding: 6px 12px;
+    font-size: 0.9rem;
+    min-width: 35px;
+}
+
+.btn-remove {
+    background: #e74c3c;
+    color: var(--light-color);
+    padding: 6px 12px;
+    font-size: 0.9rem;
+}
+
+/* Pizza Slice Section */
+.pizza-slice-section {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.pizza-slice {
+    max-width: 200px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    opacity: 0.8;
+    transition: transform 0.3s ease;
+}
+
+.pizza-slice:hover {
+    transform: rotate(10deg) scale(1.05);
+}
+
+/* Responsive - Tablets */
+@media (max-width: 900px) and (min-width: 601px) {
+    .logo {
+        max-width: 300px;
+    }
+}
+
+/* Responsive - Mobile */
+@media (max-width: 600px) {
+    .container {
+        padding: 25px;
+    }
+
+    .logo {
+        max-width: 280px;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+    }
+
+    .counter-number {
+        font-size: 4rem;
+    }
+
+    .pizza-icon-circle {
+        width: 45px;
+        height: 45px;
+        font-size: 1.5rem;
+    }
+
+    .counter-compact {
+        width: 45px;
+        height: 45px;
+    }
+
+    .counter-compact-number {
+        font-size: 1.3rem;
+    }
+
+    .subtitle-container {
+        gap: 10px;
+    }
+
+    .add-participant {
+        flex-direction: column;
+    }
+
+    .input-field {
+        min-width: 100%;
+    }
+
+    .participant-item {
+        flex-direction: column;
+        gap: 15px;
+        align-items: stretch;
+    }
+
+    .participant-counter {
+        justify-content: center;
+    }
+}
+

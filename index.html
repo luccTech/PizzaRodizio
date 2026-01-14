@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza Rodízio - Contador de Fatias</title>
+    <link rel="icon" type="image/x-icon" href="/img/favicon.ico">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Logo/Imagem Principal -->
+        <div class="logo-section">
+            <img src="/img/logo.png" alt="Logo Pizza Rodízio" class="logo" id="logo-img">
+        </div>
+
+        <header>
+            <h1>Pizza Rodízio</h1>
+            <div class="subtitle-container" id="subtitleContainer">
+                <div class="pizza-icon-circle" id="pizzaIconCircle">🍕</div>
+                <p class="subtitle">Contador de Fatias</p>
+                <div class="counter-compact" id="counterCompact">
+                    <span class="counter-compact-number" id="counterCompactNumber">0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Contador Principal -->
+        <div class="counter-section" id="counterSection">
+            <div class="counter-display">
+                <span class="counter-number" id="counter">0</span>
+                <span class="counter-label">fatias</span>
+            </div>
+            
+            <div class="counter-buttons">
+                <button class="btn btn-decrease" id="decreaseBtn">-</button>
+                <button class="btn btn-reset" id="resetBtn">Resetar</button>
+                <button class="btn btn-increase" id="increaseBtn">+</button>
+            </div>
+        </div>
+
+        <!-- Modo Grupo -->
+        <div class="group-section">
+            <div class="section-header">
+                <h2>Modo Grupo</h2>
+                <button class="btn btn-toggle" id="toggleGroupBtn">Ativar</button>
+            </div>
+
+            <div class="group-controls" id="groupControls" style="display: none;">
+                <div class="add-participant">
+                    <input type="text" id="participantInput" placeholder="Nome do participante" class="input-field">
+                    <button class="btn btn-add" id="addParticipantBtn">Adicionar</button>
+                </div>
+
+                <div class="participants-list" id="participantsList">
+                    <!-- Participantes serão adicionados aqui -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
